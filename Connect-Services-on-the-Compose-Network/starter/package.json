@@ -1,0 +1,16 @@
+{
+  "name": "campus-events",
+  "version": "1.0.0",
+  "description": "Campus Events API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "license": "MIT"
+}

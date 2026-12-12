@@ -1,0 +1,10 @@
+**/.env
+**/.env.*
+!**/.env.example
+**/secrets/
+**/node_modules/
+**/logs/
+**/coverage/
+**/dist/
+**/__pycache__/
+**/.DS_Store
