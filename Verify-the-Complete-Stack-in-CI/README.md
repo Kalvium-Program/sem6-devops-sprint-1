@@ -1,6 +1,6 @@
 # Verify the Complete Stack in CI
 
-> Revised draft. Follow the published assessment until the revision goes live.
+> Revised draft. See the [assignment question](assignment.md). Follow the published assessment until the revision goes live.
 
 Copy `starter/workflow-template/stack-check.yml` to `.github/workflows/campus-events-stack.yml` at the repository root. The skeleton is not an active workflow. Use a scoped push to `stack-practice` (or a fresh practice branch) with filters for the starter directory and workflow file. Send the smoke request to `http://127.0.0.1:8095/api/events` after Compose is ready. Save and upload logs only on failure; clean up on both paths.
 
