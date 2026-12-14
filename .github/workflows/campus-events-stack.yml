@@ -43,3 +43,5 @@ jobs:
       - name: Stop the stack
         if: always()
         run: docker compose down --remove-orphans
+
+# Scoped stack check for the Sprint 1 practice branch.
