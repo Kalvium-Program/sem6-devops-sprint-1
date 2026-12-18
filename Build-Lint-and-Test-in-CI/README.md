@@ -1,6 +1,6 @@
 # Build, Lint and Test in CI
 
-> Revised draft. Follow the published assessment until the revision goes live.
+> Revised draft. See the [assignment question](assignment.md). Follow the published assessment until the revision goes live.
 
 Start from clean `main` in your existing [Sprint 1 fork and clone](https://github.com/Kalvium-Program/sem6-devops-sprint-1). Capture `git status --short`, `git remote -v` and your practice branch. Copy `starter/workflow-template/ci.yml` to `.github/workflows/campus-events-pipeline.yml` at the repository root. Use push filters for the practice branch, the starter directory and the workflow file. The template stays inactive until copied.
 

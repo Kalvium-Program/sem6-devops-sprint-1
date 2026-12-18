@@ -1,3 +1,45 @@
+ pipeline-practice
+
+name: Campus Events Pipeline
+
+on:
+  push:
+    branches:
+      - pipeline-practice
+    paths:
+      - 'Build-Lint-and-Test-in-CI/starter/**'
+      - '.github/workflows/campus-events-pipeline.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+
+    defaults:
+      run:
+        working-directory: Build-Lint-and-Test-in-CI/starter/events-api
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Lint Dockerfile
+        run: docker run --rm -i hadolint/hadolint:v2.12.0-alpine@sha256:3c206a451cec6d486367e758645269fd7d696c5ccb6ff59d8b03b0e45268a199 < Dockerfile
+
+=======
 name: Campus Events Pipeline
 on:
   push:
@@ -26,5 +68,6 @@ jobs:
         run: npm test
       - name: Lint Dockerfile
         run: docker run --rm -i hadolint/hadolint:v2.12.0 < Dockerfile
+        pipeline-practice
       - name: Build image
         run: docker build -t campus-events:ci .
