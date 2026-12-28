@@ -1,10 +1,10 @@
 services:
   app:
-    # TODO: build app from this directory
+    build: .
     ports:
-      - "127.0.0.1:${HOST_PORT:-8086}:TODO_PORT"
+      - "127.0.0.1:${HOST_PORT:-8086}:3000"
     environment:
-      DB_HOST: TODO_SERVICE
+      DB_HOST: db
       DB_PASSWORD_FILE: /run/secrets/db_password
     secrets: [db_password]
     depends_on:
@@ -28,7 +28,7 @@ services:
 volumes:
   data:
     external: true
-    name: campus-student-data
+    name: ${COMPOSE_PROJECT_NAME}-data
 secrets:
   db_password:
     file: ./secrets/db_password.txt
