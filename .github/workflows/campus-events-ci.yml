@@ -1,0 +1,28 @@
+
+name: Campus Events CI
+
+on:
+  push:
+    branches:
+      - ci-practice
+    paths:
+      - 'Create-Your-First-CI-Workflow/starter/**'
+      - '.github/workflows/campus-events-ci.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Show Node.js version
+        run: node --version
+
+      - name: Run Campus Events tests
+        working-directory: Create-Your-First-CI-Workflow/starter/events-api
+        run: npm test
